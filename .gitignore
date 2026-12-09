@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Hasil tes sintetis (bukan data asli)
+tests/_tmp/
+
+# Rahasia
+.env
+secrets.h
+.streamlit/secrets.toml
