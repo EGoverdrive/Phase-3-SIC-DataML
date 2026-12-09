@@ -1,6 +1,6 @@
 # Data & ML — Smart Room Comfort & Energy Classifier
 
-Bagian **Data & Machine Learning (Orang 2)** dari proyek Tim Arcanine, Samsung Innovation Campus Batch 8 (Stage 3).
+Bagian **Data & Machine Learning (Cikal)** dari proyek jarvis, Samsung Innovation Campus Batch 8 (Stage 3).
 
 Isinya: pengumpul data sensor ESP32 lewat MQTT, cleaning dataset, training model klasifikasi
 (scikit-learn), dan export model yang siap dipakai untuk prediksi live.
@@ -18,8 +18,8 @@ Isinya: pengumpul data sensor ESP32 lewat MQTT, cleaning dataset, training model
 5. [Mengumpulkan data](#5-mengumpulkan-data)
 6. [Cleaning dataset](#6-cleaning-dataset)
 7. [Training model](#7-training-model)
-8. [Memakai model (untuk Orang 3)](#8-memakai-model-untuk-orang-3)
-9. [Mengambil hasil untuk laporan (untuk Orang 4)](#9-mengambil-hasil-untuk-laporan-untuk-orang-4)
+8. [Memakai model (Raaif)](#8-memakai-model-untuk-orang-3)
+9. [Mengambil hasil untuk laporan (Nopal)](#9-mengambil-hasil-untuk-laporan-untuk-orang-4)
 10. [Aturan penting](#10-aturan-penting)
 11. [Troubleshooting](#11-troubleshooting)
 
@@ -37,7 +37,7 @@ ESP32 ──MQTT──▶ data/collector.py ──▶ data/raw/raw_*.csv
                          ml/model_rf_v1.pkl + ml/model_meta.json + docs/img/*.png
                                           │
                                           ▼
-                         inference.py (Orang 3) ──▶ prediksi live ke ESP32 & dashboard
+                         inference.py (Raaif) ──▶ prediksi live ke ESP32 & dashboard
 ```
 
 Label yang diprediksi: `NYAMAN`, `PANAS`, `LEMBAP`, `BOROS`.
@@ -219,7 +219,7 @@ Yang dilakukan:
 ### Cara membaca hasil
 | Kondisi | Artinya | Tindakan |
 |---|---|---|
-| Akurasi split acak & per sesi sama-sama tinggi | Model bagus | Lanjut serahkan ke Orang 3 |
+| Akurasi split acak & per sesi sama-sama tinggi | Model bagus | Lanjut serahkan ke Raaif |
 | Split acak tinggi, per sesi jauh lebih rendah | Model menghafal kondisi sesi tertentu | Tambah sesi di hari/jam/tempat berbeda |
 | Satu kelas sering salah di confusion matrix | Data kelas itu kurang atau mirip kelas lain | Tambah data kelas itu, perjelas cara membuat kondisinya |
 | `fan_state` / `lamp_state` paling penting di feature importance | Model terlalu bergantung pada status relay | Ambil data dengan variasi kipas/lampu ON dan OFF |
@@ -238,7 +238,7 @@ Lalu commit `ml/model_rf_v1.pkl`, `ml/model_meta.json`, `data/clean/dataset.csv`
 
 ---
 
-## 8. Memakai model (untuk Orang 3)
+## 8. Memakai model (untuk Raaif)
 
 File yang dibutuhkan `inference.py`:
 - `ml/model_rf_v1.pkl`
@@ -270,7 +270,7 @@ Pemetaan label → aksi relay (Kontrak 4.6) juga sudah ada di `predict_example.p
 
 ---
 
-## 9. Mengambil hasil untuk laporan (untuk Orang 4)
+## 9. Mengambil hasil untuk laporan (untuk Nopal)
 
 | Kebutuhan laporan | Sumber |
 |---|---|
